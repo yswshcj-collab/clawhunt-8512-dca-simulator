@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定投与资产配置模拟器（虚构数据演示）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>定投与资产配置模拟器</h1>
+  <p class="sub">个人月定投 + 四类资产配置的长期模拟。全部行情与收益假设均为虚构，仅供演示，不构成投资建议。</p>
+</header>
+
+<main>
+  <section class="card controls" aria-label="参数">
+    <h2>参数</h2>
+    <label>初始本金（元）<input id="initial" type="number" min="0" step="1000" value="20000"></label>
+    <label>每月定投（元）<input id="monthly" type="number" min="0" step="100" value="3000"></label>
+    <label>投资年限（年）<input id="years" type="number" min="1" max="40" step="1" value="10"></label>
+    <h3>资产配置比例（%）</h3>
+    <div id="alloc"></div>
+    <p id="allocWarn" class="warn" hidden></p>
+    <div class="presets">
+      <button type="button" data-preset="60,25,10,5">均衡 60/25/10/5</button>
+      <button type="button" data-preset="80,10,5,5">进取 80/10/5/5</button>
+      <button type="button" data-preset="30,50,10,10">稳健 30/50/10/10</button>
+    </div>
+    <button type="button" id="exportCsv">导出逐年数据 CSV</button>
+  </section>
+
+  <section class="card results" aria-label="结果">
+    <h2>模拟结果</h2>
+    <div class="kpis">
+      <div><span>组合预期年化</span><strong id="kRate">–</strong></div>
+      <div><span>组合波动率</span><strong id="kVol">–</strong></div>
+      <div><span>累计投入</span><strong id="kInvested">–</strong></div>
+      <div><span>期末资产</span><strong id="kFv">–</strong></div>
+      <div><span>模拟收益</span><strong id="kGain">–</strong></div>
+    </div>
+    <canvas id="chart" width="880" height="360" aria-label="资产增长曲线"></canvas>
+    <div class="legend"><span class="dot balance"></span>期末资产（逐年）<span class="dot invested"></span>累计投入</div>
+
+    <h3>每月定投拆分与期末目标金额</h3>
+    <table id="splitTable">
+      <thead><tr><th>资产</th><th>比例</th><th>假设年化</th><th>每月投入</th><th>期末目标金额</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>情景对比（年化 ±2 个百分点）</h3>
+    <table id="scenarioTable">
+      <thead><tr><th>情景</th><th>期末资产</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>逐年明细</h3>
+    <div class="scroll"><table id="yearTable">
+      <thead><tr><th>第几年</th><th>累计投入</th><th>资产余额</th><th>浮动收益</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</main>
+<footer>虚构数据演示 · 计算口径见 README · 不构成投资建议</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
